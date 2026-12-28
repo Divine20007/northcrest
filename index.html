@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1210">
+<title>Northcrest — Luxury Homes &amp; Real Estate</title>
+<meta name="description" content="Browse curated homes, estimate your monthly payment, and book a private viewing with Northcrest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<!-- NAV -->
+<header class="nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">Northcrest <small>Realty</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#listings">Listings</a>
+      <a href="#calculator">Mortgage</a>
+      <a href="#agent">Agent</a>
+      <a href="#visit">Book a Viewing</a>
+    </nav>
+    <div class="nav-right">
+      <button class="saved-pill" id="openSaved" aria-label="Open saved homes">
+        <span class="heart-ico">♥</span>
+        <span class="saved-label">Saved</span>
+        <span class="saved-count" id="savedCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <nav>
+    <a href="#listings">Listings</a>
+    <a href="#calculator">Mortgage</a>
+    <a href="#agent">Agent</a>
+    <a href="#visit">Book a Viewing</a>
+    <button class="btn btn-gold" id="openSavedMobile">Saved Homes (<span class="saved-count">0</span>)</button>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80" alt="Modern luxury home at dusk">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-inner">
+    <div class="status-pill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Private viewings open this week</span>
+    </div>
+    <h1>Find the address<br><em>you were meant for.</em></h1>
+    <p class="hero-sub">Curated homes across the Hillcrest, Lakeshore and Old Mill districts. Browse live, save favourites, and book a private tour in under a minute.</p>
+
+    <!-- Quick search -->
+    <form class="quick-search" id="quickSearch">
+      <div class="qs-field">
+        <label>Neighborhood</label>
+        <select id="qsHood">
+          <option value="all">All neighborhoods</option>
+          <option value="Hillcrest">Hillcrest</option>
+          <option value="Lakeshore">Lakeshore</option>
+          <option value="Old Mill">Old Mill</option>
+          <option value="Cedar Park">Cedar Park</option>
+        </select>
+      </div>
+      <div class="qs-field">
+        <label>Max price</label>
+        <select id="qsPrice">
+          <option value="9999999">Any price</option>
+          <option value="600000">Up to $600k</option>
+          <option value="900000">Up to $900k</option>
+          <option value="1500000">Up to $1.5M</option>
+          <option value="3000000">Up to $3M</option>
+        </select>
+      </div>
+      <div class="qs-field">
+        <label>Beds</label>
+        <select id="qsBeds">
+          <option value="0">Any</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5+</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold qs-btn">Search Homes →</button>
+    </form>
+
+    <div class="hero-actions">
+      <a href="#listings" class="btn btn-gold">Browse Listings</a>
+      <a href="#calculator" class="btn btn-line">Mortgage Calculator</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-strip">
+  <div class="wrap stats-grid">
+    <div class="stat"><strong data-count="48" data-prefix="$" data-suffix="M+">0</strong><span>Property sold</span></div>
+    <div class="stat"><strong data-count="210" data-suffix="+">0</strong><span>Homes closed</span></div>
+    <div class="stat"><strong data-count="4.9" data-decimals="1" data-suffix="★">0</strong><span>Client rating</span></div>
+    <div class="stat"><strong data-count="14" data-suffix=" days">0</strong><span>Avg. time to offer</span></div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section class="section listings-sec" id="listings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Live Listings</span>
+        <h2 class="display">Homes worth <em>walking through.</em></h2>
+      </div>
+      <p class="sec-sub">Updated weekly. Tap any home to see the full gallery, specs and book a private viewing.</p>
+    </div>
+
+    <div class="listings-toolbar">
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="listSearch" type="text" placeholder="Search by address, neighborhood or feature…">
+      </div>
+      <div class="type-pills" id="typePills">
+        <button class="pill active" data-type="all">All</button>
+        <button class="pill" data-type="sale">For Sale</button>
+        <button class="pill" data-type="new">New Listing</button>
+        <button class="pill" data-type="luxury">Luxury</button>
+      </div>
+      <div class="toolbar-right">
+        <span id="resultCount" class="result-count"></span>
+        <select id="sortSelect" aria-label="Sort listings">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="sqft">Largest</option>
+          <option value="beds">Most Beds</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="listings-grid" id="listingsGrid"></div>
+  </div>
+</section>
+
+<!-- MORTGAGE CALCULATOR -->
+<section class="section calc-sec" id="calculator">
+  <div class="wrap">
+    <div class="calc-grid">
+      <div class="calc-copy">
+        <span class="eyebrow">Payment Planner</span>
+        <h2 class="display">Know the payment<br><em>before the keys.</em></h2>
+        <p class="calc-lead">Drag the sliders to see a realistic monthly estimate — principal, interest, taxes and insurance included. Not a commitment, just clarity.</p>
+        <ul class="calc-points">
+          <li>Fixed-rate estimate over 15 or 30 years</li>
+          <li>Taxes &amp; insurance modelled by default</li>
+          <li>Adjust down payment to see the difference</li>
+        </ul>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-field">
+          <div class="calc-field-head">
+            <label for="calcPriceRange">Home price</label>
+            <output id="calcPriceOut" class="calc-out">$850,000</output>
+          </div>
+          <input type="range" id="calcPriceRange" min="250000" max="3000000" step="10000" value="850000">
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-head">
+            <label for="calcDownRange">Down payment</label>
+            <output id="calcDownOut" class="calc-out">20% · $170,000</output>
+          </div>
+          <input type="range" id="calcDownRange" min="3" max="50" step="1" value="20">
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-head">
+            <label for="calcRateRange">Interest rate</label>
+            <output id="calcRateOut" class="calc-out">6.5%</output>
+          </div>
+          <input type="range" id="calcRateRange" min="2" max="10" step="0.1" value="6.5">
+        </div>
+
+        <div class="calc-term-row">
+          <span class="calc-term-label">Loan term</span>
+          <div class="term-pills" id="termPills">
+            <button type="button" data-term="15">15 years</button>
+            <button type="button" class="active" data-term="30">30 years</button>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-result-main">
+            <span class="calc-result-label">Estimated monthly payment</span>
+            <div class="calc-payment" id="calcPayment">$4,297</div>
+            <span class="calc-result-note" id="calcNote">Principal &amp; interest + est. taxes &amp; insurance</span>
+          </div>
+          <div class="calc-breakdown">
+            <div><span>Principal &amp; interest</span><b id="bdPI">$3,440</b></div>
+            <div><span>Property tax (est.)</span><b id="bdTax">$708</b></div>
+            <div><span>Home insurance (est.)</span><b id="bdIns">$150</b></div>
+          </div>
+          <button class="btn btn-gold calc-cta" id="calcBookTour">Tour a home in this range →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT / WHY -->
+<section class="section agent-sec" id="agent">
+  <div class="wrap agent-grid">
+    <div class="agent-imgs">
+      <div class="agent-img main">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80" alt="Lead realtor portrait">
+      </div>
+      <div class="agent-img small">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80" alt="Home interior detail">
+      </div>
+      <div class="agent-tag">
+        <span>Lead Realtor</span>
+        <strong>Maya Ellison</strong>
+      </div>
+    </div>
+    <div class="agent-copy">
+      <span class="eyebrow">Why Northcrest</span>
+      <h2 class="display">Local eyes. <em>Quiet</em> negotiation.</h2>
+      <p class="agent-lead">I've lived and sold in this market for fourteen years. I know which streets hold their value, which renovations pay back, and how to write an offer that wins without overpaying.</p>
+      <p class="agent-body">Whether you're buying your first place or moving to a $2M estate, you'll get honest numbers, clear timelines, and someone who answers the phone.</p>
+      <div class="agent-stats">
+        <div><strong>14 yrs</strong><span>Local experience</span></div>
+        <div><strong>98%</strong><span>List-to-sale ratio</span></div>
+        <div><strong>210+</strong><span>Families moved</span></div>
+      </div>
+      <div class="agent-actions">
+        <button class="btn btn-gold" data-open-tour>Book a Private Viewing</button>
+        <a href="#listings" class="btn btn-line">See Active Listings</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-sec" id="testimonials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Client Words</span>
+        <h2 class="display">Sold, bought, <em>settled.</em></h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card">
+        <div class="quote">“</div>
+        <p>Maya found us a home two days before it hit the market. We never would have seen it otherwise.</p>
+        <footer><span class="av">R</span><div><strong>Rachel &amp; Tom D.</strong><span>Hillcrest</span></div></footer>
+      </article>
+      <article class="testi-card">
+        <div class="quote">“</div>
+        <p>Sold above asking in nine days. The staging advice alone was worth it.</p>
+        <footer><span class="av">J</span><div><strong>James O.</strong><span>Lakeshore</span></div></footer>
+      </article>
+      <article class="testi-card">
+        <div class="quote">“</div>
+        <p>Honest, fast, no fluff. Explained every number in the loan estimate before I signed anything.</p>
+        <footer><span class="av">S</span><div><strong>Sofia M.</strong><span>Old Mill</span></div></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / VISIT -->
+<section class="cta-band" id="visit">
+  <div class="cta-bg"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80" alt=""></div>
+  <div class="wrap cta-inner">
+    <span class="eyebrow">Private Viewing</span>
+    <h2 class="display">Walk through it <em>before</em> you decide.</h2>
+    <p>Pick a home, choose a date and time, and I'll meet you on site. No pressure, no paperwork on the first visit.</p>
+    <button class="btn btn-gold" data-open-tour>Book a Viewing →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand" style="margin-bottom:14px">
+          <span class="brand-mark">N</span>
+          <span class="brand-name" style="color:var(--cream)">Northcrest <small>Realty</small></span>
+        </a>
+        <p>Curated homes and quiet, honest representation across the Hillcrest, Lakeshore, Old Mill and Cedar Park districts.</p>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="#listings">Active Listings</a>
+        <a href="#calculator">Mortgage Planner</a>
+        <a href="#agent">Meet the Agent</a>
+        <a href="#visit">Book a Viewing</a>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <a href="tel:+15550147720">(555) 014-7720</a>
+        <a href="mailto:hello@northcrest.co">hello@northcrest.co</a>
+        <span>118 Foundry Lane, Suite 200</span>
+      </div>
+      <div class="f-col">
+        <h4>Hours</h4>
+        <span>Mon–Fri · 9:00 AM – 7:00 PM</span>
+        <span>Sat · 10:00 AM – 5:00 PM</span>
+        <span>Sun · By appointment</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Northcrest Realty — Pitch Demo</span>
+      <span>Built for conversion &amp; clarity</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SAVED DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="savedDrawer" aria-label="Saved homes">
+  <div class="drawer-head">
+    <h3>Saved Homes</h3>
+    <button class="icon-close" id="closeSaved" aria-label="Close saved homes">✕</button>
+  </div>
+  <div class="drawer-body" id="savedBody"></div>
+  <div class="drawer-foot">
+    <button class="btn btn-gold full" id="savedTourBtn">Book viewing for saved homes</button>
+    <p class="drawer-note">Saved homes are stored on this device.</p>
+  </div>
+</aside>
+
+<!-- PROPERTY MODAL -->
+<div class="modal" id="propModal" aria-hidden="true">
+  <div class="modal-card prop-card">
+    <button class="icon-close modal-close" id="closeProp" aria-label="Close property">✕</button>
+    <div class="prop-gallery">
+      <div class="prop-main">
+        <img id="propMainImg" src="" alt="">
+        <span class="prop-tag" id="propTag"></span>
+      </div>
+      <div class="prop-thumbs" id="propThumbs"></div>
+    </div>
+    <div class="prop-info">
+      <div class="prop-head">
+        <div>
+          <span class="prop-hood" id="propHood"></span>
+          <h2 class="display" id="propTitle"></h2>
+          <p class="prop-address" id="propAddress"></p>
+        </div>
+        <div class="prop-price" id="propPrice"></div>
+      </div>
+      <div class="prop-specs" id="propSpecs"></div>
+      <p class="prop-desc" id="propDesc"></p>
+      <ul class="prop-features" id="propFeatures"></ul>
+      <div class="prop-actions">
+        <button class="btn btn-gold" id="propTourBtn">Book Private Viewing</button>
+        <button class="btn btn-line" id="propSaveBtn">Save Home ♥</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOUR BOOKING MODAL -->
+<div class="modal" id="tourModal" aria-hidden="true">
+  <div class="modal-card tour-card">
+    <button class="icon-close modal-close" id="closeTour" aria-label="Close booking">✕</button>
+
+    <div id="tourFormWrap">
+      <span class="eyebrow">Private Viewing</span>
+      <h3 class="display">Pick a time. I'll meet you there.</h3>
+      <p class="tour-sub">30-minute walkthrough. No paperwork, no pressure.</p>
+
+      <form id="tourForm" novalidate>
+        <div class="field">
+          <label for="tourProperty">Property</label>
+          <select id="tourProperty"></select>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="tourDate">Date</label>
+            <input type="date" id="tourDate" required>
+          </div>
+          <div class="field">
+            <label for="tourName">Name</label>
+            <input type="text" id="tourName" placeholder="Alex Morgan" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Time window</label>
+          <div class="slot-pills" id="tourSlots">
+            <button type="button" class="active" data-slot="10:00 AM – 12:00 PM">10–12</button>
+            <button type="button" data-slot="12:00 PM – 3:00 PM">12–3</button>
+            <button type="button" data-slot="3:00 PM – 6:00 PM">3–6</button>
+            <button type="button" data-slot="6:00 PM – 7:00 PM">6–7</button>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="tourContact">Phone or email</label>
+            <input type="text" id="tourContact" placeholder="(555) 014-2290" required>
+          </div>
+          <div class="field">
+            <label for="tourMode">Preference</label>
+            <select id="tourMode">
+              <option>In-person tour</option>
+              <option>Live video tour</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold full">Confirm Viewing</button>
+      </form>
+    </div>
+
+    <div id="tourSuccess" hidden>
+      <div class="tick">✓</div>
+      <h3 class="display">Viewing requested.</h3>
+      <p class="tour-sub">I'll confirm by phone within one business day.</p>
+      <div class="receipt" id="tourReceipt"></div>
+      <button type="button" class="btn btn-line full" id="tourDone">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
