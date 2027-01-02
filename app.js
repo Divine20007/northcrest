@@ -55,7 +55,7 @@
     {
       id: 'h3', title: 'Old Mill Loft', hood: 'Old Mill',
       address: '7 Foundry Mews, Old Mill', price: 615000,
-      beds: 3, baths: 2, sqft: 1850, lot: '—', year: 2017, type: 'sale',
+      beds: 3, baths: 2, sqft: 1850, lot: 'N/A', year: 2017, type: 'sale',
       tag: 'For Sale', desc: 'Converted warehouse loft with exposed brick, tall factory windows and a quiet mezzanine study above.',
       features: ['Exposed brick & timber', 'Factory steel windows', 'Mezzanine office', 'Secure parking', 'Walk to cafés & transit', 'Original concrete floors'],
       img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
@@ -481,7 +481,7 @@
 
   if (tourProperty) {
     tourProperty.innerHTML = PROPERTIES.map(p =>
-      `<option value="${p.id}">${p.title} — $${p.price.toLocaleString()}</option>`
+      `<option value="${p.id}">${p.title}: $${p.price.toLocaleString()}</option>`
     ).join('');
   }
 
